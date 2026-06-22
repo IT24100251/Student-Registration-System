@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Student List</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f4f4f4;
+        }
+        h2 {
+            text-align: center;
+        }
+        .container {
+            width: 90%;
+            margin: auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+        }
+        .search-box {
+            margin-bottom: 15px;
+            text-align: right;
+        }
+        .search-box input {
+            padding: 8px;
+            width: 250px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        table, th, td {
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+        th, td {
+            padding: 12px;
+        }
+        th {
+            background: #007bff;
+            color: white;
+        }
+        .btn {
+            padding: 5px 10px;
+            border: none;
+            cursor: pointer;
+            border-radius: 4px;
+            color: white;
+        }
+        .edit-btn {
+            background: #28a745;
+        }
+        .delete-btn {
+            background: #dc3545;
+        }
+        .btn:hover {
+            opacity: 0.8;
+        }
+        @media screen and (max-width: 600px) {
+            table {
+                font-size: 12px;
+            }
+            .search-box input {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Student List</h2>
+
+    <div class="search-box">
+        <input type="text" id="searchInput" onkeyup="searchStudent()" placeholder="Search by name...">
+    </div>
+
+    <table id="studentTable">
+        <thead>
+        <tr>
+            <th>Student ID</th>
+            <th>Name</th>
+            <th>Course</th>
+            <th>Batch</th>
+            <th>Contact Number</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+            <td>101</td>
+            <td>Alice Johnson</td>
+            <td>Computer Science</td>
+            <td>Batch A</td>
+            <td>+1 234 567 890</td>
+            <td>
+                <button class="btn edit-btn" onclick="editStudent(this)">Edit</button>
+                <button class="btn delete-btn" onclick="deleteStudent(this)">Delete</button>
+            </td>
+        </tr>
+        <tr>
+            <td>102</td>
+            <td>Bob Smith</td>
+            <td>Mechanical Engineering</td>
+            <td>Batch B</td>
+            <td>+1 987 654 321</td>
+            <td>
+                <button class="btn edit-btn" onclick="editStudent(this)">Edit</button>
+                <button class="btn delete-btn" onclick="deleteStudent(this)">Delete</button>
+            </td>
+        </tr>
+        <tr>
+            <td>103</td>
+            <td>Charlie Brown</td>
+            <td>Civil Engineering</td>
+            <td>Batch C</td>
+            <td>+1 555 123 456</td>
+            <td>
+                <button class="btn edit-btn" onclick="editStudent(this)">Edit</button>
+                <button class="btn delete-btn" onclick="deleteStudent(this)">Delete</button>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+<script>
+    function searchStudent() {
+        let input = document.getElementById("searchInput").value.toLowerCase();
+        let rows = document.querySelectorAll("#studentTable tbody tr");
+
+        rows.forEach(row => {
+            let name = row.cells[1].textContent.toLowerCase();
+            row.style.display = name.includes(input) ? "" : "none";
+        });
+    }
+
+    function editStudent(button) {
+        let row = button.parentNode.parentNode;
+
+        let studentId = prompt("Edit Student ID:", row.cells[0].textContent);
+        let name = prompt("Edit Student Name:", row.cells[1].textContent);
+        let course = prompt("Edit Course:", row.cells[2].textContent);
+        let batch = prompt("Edit Batch:", row.cells[3].textContent);
+        let contact = prompt("Edit Contact Number:", row.cells[4].textContent);
+
+        if (studentId && name && course && batch && contact) {
+            row.cells[0].textContent = studentId;
+            row.cells[1].textContent = name;
+            row.cells[2].textContent = course;
+            row.cells[3].textContent = batch;
+            row.cells[4].textContent = contact;
+        } else {
+            alert("All fields are required!");
+        }
+    }
+
+    function deleteStudent(button) {
+        if (confirm("Are you sure you want to delete this student?")) {
+            let row = button.parentNode.parentNode;
+            row.remove();
+        }
+    }
+</script>
+
+</body>
+</html>

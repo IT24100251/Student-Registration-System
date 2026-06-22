@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Details - Application Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f7f7f7;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            width: 80%;
+            max-width: 500px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #007bff;
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-weight: bold;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        .input-group input {
+            width: 48%; /* Makes both input fields take up nearly half the container's width */
+        }
+
+        input[type="text"], input[type="password"], input[type="date"] {
+            padding: 10px;
+            margin: 8px 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 16px;
+            box-sizing: border-box;
+            width: 100%;
+        }
+
+        /* Gender Section Styling */
+        .gender-section {
+            margin-top: 15px;
+        }
+
+        .gender-options {
+            display: flex;
+            align-items: center;
+            gap: 20px; /* Space between Male and Female */
+            margin-top: 5px;
+        }
+
+        .gender-options input {
+            margin-right: 5px;
+        }
+
+        button {
+            background-color: #007bff;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            font-size: 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        /* Added gap after Gender */
+        .gap {
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Student Application Form</h1>
+    <form id="applicationForm" action="ApplicationServlet" method="POST">
+
+        <!-- Name Fields (First Name and Last Name) -->
+        <label for="firstName">Name</label>
+        <div class="input-group">
+            <input type="text" id="firstName" name="firstName" placeholder="First Name" required>
+            <input type="text" id="lastName" name="lastName" placeholder="Last Name" required>
+        </div>
+
+        <label for="nicNo">NIC No</label>
+        <input type="password" id="nicNo" name="nicNo" placeholder="NIC No" required>
+
+        <label for="dob">Date of Birth</label>
+        <input type="date" id="dob" name="dob" required>
+
+        <!-- Gender Section -->
+        <div class="gender-section">
+            <label>Gender</label>
+            <div class="gender-options">
+                <input type="radio" name="gender" value="Male" id="male" required>
+                <label for="male">Male</label>
+                <input type="radio" name="gender" value="Female" id="female" required>
+                <label for="female">Female</label>
+            </div>
+        </div>
+
+        <!-- Gap added here -->
+        <div class="gap"></div>
+
+        <label for="address">Address</label>
+        <input type="text" id="address" name="address" placeholder="Address" required>
+
+        <label for="city">City</label>
+        <input type="text" id="city" name="city" placeholder="City" required>
+
+        <label for="district">District</label>
+        <input type="text" id="district" name="district" placeholder="District" required>
+
+        <label for="email">Email ID</label>
+        <input type="text" id="email" name="email" placeholder="Email ID" required>
+
+        <label for="contactNo">Contact No</label>
+        <input type="text" id="contactNo" name="contactNo" placeholder="Contact No" required>
+
+        <button type="submit">Submit</button>
+    </form>
+</div>
+
+</body>
+</html>
